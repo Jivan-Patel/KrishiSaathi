@@ -11,13 +11,6 @@ const ROLE_REDIRECTS = {
     transporter: '/dashboard/transporter',
 };
 
-const DEMO_USERS = [
-    { role: 'Farmer', email: 'farmer@krishisaathi.com', password: 'farmer123' },
-    { role: 'Buyer', email: 'buyer@krishisaathi.com', password: 'buyer123' },
-    { role: 'Seller', email: 'seller@krishisaathi.com', password: 'seller123' },
-    { role: 'Transporter', email: 'transporter@krishisaathi.com', password: 'transporter123' },
-];
-
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -39,9 +32,11 @@ const Login = () => {
         setLoading(true);
 
         try {
-            const res = await fetch(
-                `${API_BASE_URL}/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
-            );
+            const res = await fetch(`${API_BASE_URL}/users/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+            });
             const data = await res.json();
 
             if (!res.ok) {
@@ -56,12 +51,6 @@ const Login = () => {
         } finally {
             setLoading(false);
         }
-    };
-
-    const fillDemo = (demo) => {
-        setEmail(demo.email);
-        setPassword(demo.password);
-        setError('');
     };
 
     return (
@@ -141,7 +130,7 @@ const Login = () => {
 
                     <div className="mt-6 text-center">
                         <p className="text-sm text-gray-500 font-medium">
-                            Don't have an account?{' '}
+                            Don&apos;t have an account?{' '}
                             <Link to="/signup" className="text-primary-600 font-bold hover:underline">
                                 Create one
                             </Link>
@@ -153,16 +142,7 @@ const Login = () => {
                 <div className="mt-6 premium-card entry-fade" style={{ animationDelay: '0.2s' }}>
                     <p className="text-sm font-black text-primary-700 mb-3">🎯 Demo Credentials</p>
                     <div className="grid grid-cols-2 gap-2">
-                        {DEMO_USERS.map(demo => (
-                            <button
-                                key={demo.role}
-                                onClick={() => fillDemo(demo)}
-                                className="text-left p-3 rounded-2xl bg-primary-50 hover:bg-primary-100 transition-colors border border-primary-100 hover:border-primary-200"
-                            >
-                                <p className="text-xs font-black text-primary-700">{demo.role}</p>
-                                <p className="text-xs text-gray-500 truncate">{demo.email}</p>
-                            </button>
-                        ))}
+                        <p className="text-sm text-gray-500">Sign in with your registered account.</p>
                     </div>
                 </div>
             </div>
